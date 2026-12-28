@@ -1,0 +1,69 @@
+{
+  "days": 7,                       // na kolik dní se plánuje
+  "first_day": 0,                  // první den: 0=Po, 1=Út, ..., 6=Ne
+
+  "shifts_min_amount": {           // počty lékařů na 1 směnu
+    "amount_for_day": 2,           // všední denní
+    "amount_for_night": 2,         // všední noční
+    "weekend_day": 2,              // víkendová denní (volitelné)
+    "weekend_night": 2             // víkendová noční (volitelné)
+  },
+
+  "doctors": [                      // seznam všech lékařů
+    {
+      "name": "Adam",             // jméno lékaře
+      "certification": ["chirurgie"]    // seznam kvalifikací (může být prázdný [])
+    }
+  ],
+
+  "rules": {                    // všechno uvnitř je volitelné
+    "max_shifts_per_day": 1,          // max směn za 1 den (1 nebo 2)
+    "day_after_night_allowed": true,     // po noční nesmí druhý den na denní
+    "two_nights_row": ["Gabriela"], // kdo nesmí 2 noční po sobě ("*" = všichni)
+    "max_days_row": {           // kolik dní v kuse smí max pracovat ("*" = všichni)
+      "Gabriela": 3
+    },
+    "min_cert_per_shift": {  // aspoň kolik lidí s danou atestací musí být na směně
+      "chirurgie": 1
+    },
+
+    "dispo": [              // kdy kdo nemůže
+      {
+        "doctor": "Adam",
+        "days": [0, 2],             // možné hodnoty: [0, 2], "vse", "vikend", "vsedni"
+        "shift": "obe"             // možné hodnoty: "obe", "den", "noc"
+      }
+    ],
+
+    "docs_req": [               // min / max počet směn (úvazky)
+      {
+        "doctor": "David",
+        "type": "celkem",           // možné hodnoty: "celkem", "tyden"
+        "shift": "obe",            // možné hodnoty: "obe", "den", "noc"
+        "min": 2,                  // číslo nebo null (bez minima)
+        "max": null                // číslo nebo null (bez maxima)
+      }
+    ],
+
+    "cant_tog": [               // dvojice, které nesmí sloužit na stejné směně
+      ["Barbora", "Cyril"]
+    ],
+    "tog_on_weekends": [       // dvojice, které smí být spolu jen v So/Ne
+      ["Eva", "Filip"]
+    ],
+    "only_with": [          // lékař smí sloužit jen s někým z vyjmenovaných
+      {
+        "doctor": "David",
+        "partners": ["Adam", "Gabriela"]
+      }
+    ]
+  },
+
+  "preferences": [                  // nepovinné: měkká přání (jen přidávají skóre)
+    {
+      "doctor": "Ivan",
+      "shift": "noc",              // možné hodnoty: "den", "noc"
+      "weight": 1                    // kolik bodů za splnění (volitelné, výchozí 1)
+    }
+  ]
+}
